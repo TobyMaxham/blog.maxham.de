@@ -2,11 +2,11 @@
     {{ $seo }}
 @else
 
-    <meta name="description" content="Freek Van der Herten writes about Laravel, PHP and AI. Co-owner of Spatie, maintainer of 300+ open source packages with over 2 billion downloads.">
+    <meta name="description" content="{{ config('blog.seo.description') }}">
 
-    <meta property="og:site_name" content="freek.dev">
+    <meta property="og:site_name" content="{{ config('blog.name_small') }}">
     <meta property="og:locale" content="en_US">
-    <meta property="og:description" content="Freek Van der Herten writes about Laravel, PHP and AI. Co-owner of Spatie, maintainer of 300+ open source packages with over 2 billion downloads.">
+    <meta property="og:description" content="{{ config('blog.seo.description') }}">
     <meta property="og:url" content="{{ request()->fullUrl() }}">
     {{--
     <script type='application/ld+json'>
@@ -14,8 +14,8 @@
         "@context":"http:\/\/schema.org",
         "@type":"WebSite",
         "@id":"#website",
-        "url":"https:\/\/freek.dev\/",
-        "name":"freek.dev",
+        "url":"https:\/\/blog.maxham.de\/",
+        "name":"blog.maxham.de",
         "alternateName":"A blog on modern PHP and Laravel"
     }
 

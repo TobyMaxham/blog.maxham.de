@@ -21,7 +21,7 @@
         <div class="mb-5">
             <label class="flex items-start gap-2">
                 <input class="mt-0.5 rounded border-gray-300 text-gray-900 focus:ring-gray-400" type="checkbox" name="newsletter" id="newsletter" {{ old('newsletter') ? 'checked' : '' }}>
-                <span class="text-sm text-gray-600">Subscribe to the <a href="/newsletter" class="underline hover:text-black">freek.dev newsletter</a></span>
+                <span class="text-sm text-gray-600">Subscribe to the <a href="/newsletter" class="underline hover:text-black">{{ config('blog.newsletter.name_light') }}</a></span>
             </label>
         </div>
 

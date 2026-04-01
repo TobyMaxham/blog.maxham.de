@@ -12,12 +12,12 @@
 
     {{-- Content --}}
     <div style="position: absolute; top: 88px; left: 104px; width: 640px;">
-        <p style="font-size: 36px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px;">FREEK.DEV</p>
+        <p style="font-size: 36px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px;">{{ config('blog.name_large') }}</p>
         <p style="font-size: 60px; font-weight: 800; color: #000; line-height: 1.08; letter-spacing: -0.02em;">{{ $campaign->name }}</p>
     </div>
 
     {{-- Tags at bottom --}}
     <p style="position: absolute; bottom: 80px; left: 104px; font-size: 28px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;">
-        LARAVEL / PHP / AI
+        {{ implode(' / ', config('blog.seo.tags')) }}
     </p>
 </div>

@@ -10,7 +10,7 @@ class NewsletterCampaignFactory extends Factory
     public function definition(): array
     {
         $editionNumber = $this->faker->unique()->numberBetween(1, 500);
-        $name = "freek.dev newsletter #{$editionNumber}";
+        $name = config('blog.newsletter.name_light')." #{$editionNumber}";
         $paragraphs = $this->faker->paragraphs(3, true);
 
         return [

@@ -1,22 +1,23 @@
 @component('mail::message')
 Hi,
 
-Your link [{{ $link->title }}]({{ $link->url }}) was approved. You can now view it on [the links page at freek.dev]({{ url('community') }}).
+your link [{{ $link->title }}]({{ $link->url }}) has been approved 🎉
+You can now find it on the [community page at {{ config('blog.name_small') }}]({{ url('community') }}).
 
-To thank you for this link, I'd like to offer you a coupon which grants you a discount when purchasing one of these products of mine:
+As a small thank you, here’s a coupon you can use for one of my projects:
 
-- [Oh Dear](https://ohdear.app) will notify you whenever your website goes down. Unlike most other services, Oh Dear does not only monitor your homepage, but your entire website. It can notify you when you have broken links or mixed content. It will also monitor the performance of your site, your SSL certificates, provides public status page like [this one](https://status.laravel.com), and much more. The coupon offers you a discount of 5 EUR on your first bill.
-- [Laravel Beyond CRUD](https://laravel-beyond-crud.com) is both a book and a video course that teaches you how my team at [Spatie](https://spatie.be) builds larger-than-average Laravel apps. Many things apply to smaller projects too. The coupon grants you a 10% discount.
-- In the [Laravel Package Training video course](https://laravelpackage.training) you'll learn how to create quality framework agnostic PHP and Laravel packages. We'll also source dive a couple of my packages together. I'm sure you will pick up some coding tricks! The coupon grants you a 10% discount.
-- [Mailcoach](https://mailcoach.app) is a premium Laravel package that can help sending email campaigns of any size in an affordable way. The coupon grants you a 10% discount.
+- **Zhylon Cloud** – Infrastructure and deployment platform for managing applications, environments and servers without the complexity of large cloud providers.
+- **Zhylon Realtime** – Realtime event broadcasting and websocket infrastructure for modern applications.
+- **ZhylonContent CDN** – Fast and reliable content delivery for static and dynamic assets.
+- **Sitealarm** – Website uptime monitoring with alerts, performance tracking and incident history.
+- **Zhylon Analytics** – Privacy-focused web analytics as a European alternative to Google Analytics.
 
-Here is the coupon code:
+The coupon gives you a discount on your first purchase:
 
 {{ config('coupons.submittedLink') }}
 
 Thanks,
 
 
-
-Freek
+{{ config('blog.author') }}
 @endcomponent

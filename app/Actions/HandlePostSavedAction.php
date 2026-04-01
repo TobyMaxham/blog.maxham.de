@@ -2,6 +2,8 @@
 
 namespace App\Actions;
 
+use App\Enums\ServiceType;
+use App\Services\ServiceActive;
 use App\Jobs\ComputeRelatedPostsJob;
 use App\Jobs\GeneratePostEmbeddingJob;
 use App\Jobs\GeneratePostTagsJob;
@@ -48,10 +50,14 @@ class HandlePostSavedAction
             return;
         }
 
-        Bus::chain([
-            fn () => OgImage::generateForUrl($post->preview_url),
-            fn () => ResponseCache::clear(),
-            new PurgeCloudflareCacheJob,
-        ])->dispatch();
+        $chain = [];
+        if (ServiceActive::active(ServiceType::BROWSERSHOT)) {
+            $chain[] = fn () => OgImage::generateForUrl($post->preview_url);
+        }
+
+        $chain[] = fn () => ResponseCache::clear();
+        $chain[] = new PurgeCloudflareCacheJob;
+
+        Bus::chain($chain)->dispatch();
     }
 }

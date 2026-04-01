@@ -2,7 +2,9 @@
 
 namespace App\Actions;
 
+use App\Enums\ServiceType;
 use App\Jobs\PostOnBlueskyJob;
+use App\Services\ServiceActive;
 use App\Jobs\PurgeCloudflareCacheJob;
 use App\Jobs\TootPostJob;
 use App\Jobs\TweetPostJob;
@@ -22,9 +24,13 @@ class PublishPostAction
         ResponseCache::clear();
 
         dispatch(new PurgeCloudflareCacheJob);
-        dispatch(function () use ($post) {
-            OgImage::generateForUrl($post->url);
-        });
+
+        if (ServiceActive::active(ServiceType::BROWSERSHOT)) {
+            dispatch(function () use ($post) {
+                OgImage::generateForUrl($post->url);
+            });
+        }
+
         dispatch(new TweetPostJob($post))->delay(now()->addSeconds(20));
         dispatch(new TootPostJob($post))->delay(now()->addSeconds(20));
         dispatch(new PostOnBlueskyJob($post))->delay(now()->addSeconds(20));

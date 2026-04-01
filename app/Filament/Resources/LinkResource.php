@@ -31,7 +31,6 @@ class LinkResource extends Resource
                 Forms\Components\TextInput::make('title'),
                 Forms\Components\TextInput::make('url'),
                 Forms\Components\TextInput::make('status')->disabled(),
-
             ]);
     }
 

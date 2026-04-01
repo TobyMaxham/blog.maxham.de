@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use App\Services\CommonMark\CommonMark;
-use Illuminate\Database\Eloquent\Attributes\Scope;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use App\Services\CommonMark\CommonMark;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Ad extends Model
 {
@@ -17,7 +17,7 @@ class Ad extends Model
     {
         return [
             'starts_at' => 'datetime',
-            'ends_at' => 'datetime',
+            'ends_at'   => 'datetime',
         ];
     }
 

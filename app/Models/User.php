@@ -38,6 +38,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->email === 'freek@spatie.be';
+        return $this->email === 'blog@maxham.de';
     }
 }

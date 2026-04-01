@@ -1,45 +1,38 @@
 <x-app-layout title="Advertising">
     <div class="markup">
         <h1>Advertising</h1>
+
         <p>
-            The freek.dev blog and newsletter are read by an audience of PHP developers with a heavy interest in
-            Laravel, AI and devops. You can get your brand or product in front of
-            that audience by running an ad on the blog and/or newsletter.
+            This blog is focused on Laravel, PHP and modern web development. It’s read by developers interested in real-world problems, performance and building production-ready applications.
         </p>
+
         <p>
-            If you are interested in placing an advertisement on the blog or in the newsletter, or have any more
-            questions, you can email me at <a href="mailto:freek@spatie.be">freek@spatie.be</a>.
+            If you’d like to promote a product, tool or service that is relevant to this audience, feel free to reach out at
+            <a href="mailto:{{ config('blog.advertising.contact_mail') }}">{{ config('blog.advertising.contact_mail') }}</a>.
         </p>
+
         <h2>The blog</h2>
+
         <p>
-            The blog gets about 15 000 page views and 10 000 unique visitors per month. The audience consists primarily of PHP and Laravel developers from around the world.
+            A small number of sponsorship spots are available directly on the blog. Ads are simple, text-based and clearly marked as <strong>(sponsored)</strong>.
         </p>
+
         <p>
-            An advertisement consists of text with two or three sentences that may contain links. I'll tag on
-            "(sponsored)" so it's clear to the readers that it's an advertisement. As the blog should come over as very
-            calm, images or logos are not allowed.
+            Each sponsorship consists of a short text (2–3 sentences) and can include links. No images or flashy banners — the goal is to keep the reading experience clean and focused.
         </p>
+
         <p>
-            An ad can be placed on all pages of the blog or one or more specific posts. It will be placed in a white box
-            with a smaller font right above the post title. The ad will be displayed for at least a month.
+            Sponsorships can be placed across the blog or on specific posts and will be visible for a fixed period of time.
         </p>
-        <h2>The newsletter</h2>
+
+        <h2>Notes</h2>
+
         <p>
-            The freek.dev newsletter is sent out every month to an audience of PHP developers with a heavy interest
-            in Laravel, AI and devops.
+            I only accept sponsorships that are relevant to developers and align with the content of this blog.
         </p>
+
         <p>
-            An advertisement consists of a title, a link that goes behind it, and a short description of one or two
-            sentences. I'll tag on "(sponsored)" to the title so it's clear to the readers that it's an advertisement.
-            As the newsletter should come over as very calm, images or logos are not allowed.
-        </p>
-        <p>
-            Currently the subscriber list contains about 9 500 members.
-        </p>
-        <p>
-            I suspect that a large portion of the readers use software that blocks trackers, so the actual open and
-            click rates will probably be a bit higher. Rest assured that, because your ad will be text based, ad
-            blockers will not detect or block it.
+            The goal is to keep this site useful and trustworthy — not overloaded with ads.
         </p>
     </div>
 </x-app-layout>

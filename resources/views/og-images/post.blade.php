@@ -7,12 +7,12 @@
 
     {{-- Content --}}
     <div style="position: absolute; top: 88px; left: 104px; right: 104px;">
-        <p style="font-size: 36px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px;">FREEK.DEV</p>
+        <p style="font-size: 36px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px;">{{ config('blog.name_large') }}</p>
         <p style="font-size: 72px; font-weight: 800; color: #000; line-height: 1.08; letter-spacing: -0.02em;">{{ $post->title }}</p>
     </div>
 
     {{-- Tags at bottom --}}
     <p style="position: absolute; bottom: 80px; left: 104px; font-size: 28px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;">
-        LARAVEL / PHP / AI
+        {{ implode(' / ', config('blog.seo.tags')) }}
     </p>
 </div>

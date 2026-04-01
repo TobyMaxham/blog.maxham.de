@@ -54,7 +54,7 @@ new class extends Component {
             return collect();
         }
 
-        return Search::onIndex('freek')
+        return Search::onIndex(config('blog.search_index'))
             ->limit(40)
             ->query($this->query)
             ->get()

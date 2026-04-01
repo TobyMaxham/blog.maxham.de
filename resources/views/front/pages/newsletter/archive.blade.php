@@ -3,7 +3,7 @@
     <div class="markup mb-8">
         <h1>Newsletter Archive</h1>
         <p>
-            Browse all past editions of the freek.dev newsletter.
+            Browse all past editions of the {{ config('blog.newsletter.name_light') }}.
         </p>
     </div>
 

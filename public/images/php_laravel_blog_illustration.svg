@@ -1,0 +1,60 @@
+<svg width="100%" viewBox="0 0 285 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g fill="none" fill-rule="evenodd" style="fill:none;stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+    <!-- Shadow offset -->
+    <path d="M270 15h15v285H15v-15H0V0h270v15zM15 15v255h240V15H15z" fill="var(--color-text-primary)" style="fill:rgb(20, 20, 19);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <!-- Main screen -->
+    <path fill="var(--color-background-primary)" d="M15 15h240v255H15z" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+    <!-- Code editor area -->
+    <rect x="45" y="45" width="183" height="120" rx="4" fill="var(--color-background-secondary)" stroke="var(--color-border-tertiary)" stroke-width="0.5" style="fill:rgb(245, 244, 237);stroke:rgba(31, 30, 29, 0.15);color:rgb(0, 0, 0);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+    <!-- Title bar dots -->
+    <circle cx="58" cy="56" r="4" fill="#EF4444" style="fill:rgb(239, 68, 68);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <circle cx="72" cy="56" r="4" fill="#F59E0B" style="fill:rgb(245, 158, 11);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <circle cx="86" cy="56" r="4" fill="#22C55E" style="fill:rgb(34, 197, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+    <!-- PHP/Laravel code lines -->
+    <!-- <?php -->
+    <text x="56" y="80" font-family="var(--font-mono)" font-size="9" fill="#9333EA" opacity="0.9" style="fill:rgb(147, 51, 234);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:ui-monospace, monospace;font-size:9px;font-weight:400;text-anchor:start;dominant-baseline:auto">&lt;?php</text>
+
+    <!-- namespace -->
+    <text x="56" y="94" font-family="var(--font-mono)" font-size="8" fill="#2563EB" opacity="0.8" style="fill:rgb(37, 99, 235);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">namespace</text>
+    <text x="106" y="94" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" opacity="0.7" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">App\Http;</text>
+
+    <!-- class -->
+    <text x="56" y="108" font-family="var(--font-mono)" font-size="8" fill="#2563EB" opacity="0.8" style="fill:rgb(37, 99, 235);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">class</text>
+    <text x="78" y="108" font-family="var(--font-mono)" font-size="8" fill="#22C55E" opacity="0.9" style="fill:rgb(34, 197, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">BlogController</text>
+
+    <!-- Route line -->
+    <text x="56" y="124" font-family="var(--font-mono)" font-size="8" fill="#9333EA" opacity="0.8" style="fill:rgb(147, 51, 234);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">Route</text>
+    <text x="78" y="124" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">::</text>
+    <text x="86" y="124" font-family="var(--font-mono)" font-size="8" fill="#F59E0B" opacity="0.9" style="fill:rgb(245, 158, 11);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">get</text>
+    <text x="100" y="124" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">(</text>
+    <text x="106" y="124" font-family="var(--font-mono)" font-size="8" fill="#22C55E" style="fill:rgb(34, 197, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">'/blog'</text>
+    <text x="136" y="124" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">);</text>
+
+    <!-- return view -->
+    <text x="56" y="140" font-family="var(--font-mono)" font-size="8" fill="#2563EB" opacity="0.8" style="fill:rgb(37, 99, 235);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">return</text>
+    <text x="86" y="140" font-family="var(--font-mono)" font-size="8" fill="#F59E0B" opacity="0.9" style="fill:rgb(245, 158, 11);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">view</text>
+    <text x="106" y="140" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">(</text>
+    <text x="112" y="140" font-family="var(--font-mono)" font-size="8" fill="#22C55E" style="fill:rgb(34, 197, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">'posts'</text>
+    <text x="140" y="140" font-family="var(--font-mono)" font-size="8" fill="var(--color-text-secondary)" style="fill:rgb(61, 61, 58);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:8px;font-weight:400;text-anchor:start;dominant-baseline:auto">);</text>
+
+    <!-- Blinking cursor line -->
+    <rect x="56" y="148" width="5" height="10" fill="#9333EA" opacity="0.7" style="fill:rgb(147, 51, 234);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.624167;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="1.2s" repeatCount="indefinite" style="fill:rgb(147, 51, 234);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    </rect>
+
+    <!-- Artisan terminal button -->
+    <rect x="57" y="195" width="20" height="20" rx="4" fill="#9333EA" style="fill:rgb(147, 51, 234);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <text x="67" y="209" font-family="var(--font-mono)" font-size="11" fill="#fff" text-anchor="middle" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">&gt;_</text>
+
+    <!-- Laravel logo button -->
+    <rect x="145" y="195" width="25" height="25" rx="4" fill="#EF4444" style="fill:rgb(239, 68, 68);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <text x="157" y="213" font-family="var(--font-sans)" font-size="14" fill="#fff" text-anchor="middle" font-weight="500" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Anthropic Sans, sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:auto">L</text>
+
+    <!-- Blade/Vue button -->
+    <rect x="190" y="195" width="25" height="25" rx="4" fill="#22C55E" style="fill:rgb(34, 197, 94);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+    <text x="202" y="212" font-family="var(--font-mono)" font-size="10" fill="#fff" text-anchor="middle" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">{{}}</text>
+  </g>
+</svg>

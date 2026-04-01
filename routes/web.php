@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('admin', 'admin/posts');
 
-Route::get('demo', [DemoController::class, 'index'])->name('demo');
+// Route::get('demo', [DemoController::class, 'index'])->name('demo');
 
 Route::middleware('signed')->prefix('links/{link}')->group(function () {
     Route::get('approve', [LinkApprovalController::class, 'approve'])->name('link.approve');
@@ -34,12 +34,13 @@ Route::middleware('signed')->prefix('testimonials/{testimonial}')->group(functio
 Route::view('about', 'front.pages.about')->name('about');
 Route::view('advertising', 'front.pages.advertising')->name('advertising');
 Route::view('legal', 'front.pages.legal')->name('legal');
+Route::view('impressum', 'front.pages.impressum')->name('impressum');
 Route::view('search', 'front.pages.search')->middleware('doNotCacheResponse')->name('search');
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('music', MusicController::class)->name('music');
 Route::get('originals', OriginalsController::class)->name('originals');
-Route::get('speaking', SpeakingController::class)->name('speaking');
+// Route::get('speaking', SpeakingController::class)->name('speaking');
 Route::get('uses', UsesController::class)->name('uses');
 
 Route::prefix('newsletter')->name('newsletter.')->group(function () {

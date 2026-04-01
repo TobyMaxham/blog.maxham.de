@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Models\Post;
+use App\Enums\ServiceType;
+use App\Services\ServiceActive;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -27,7 +29,9 @@ class PreheatOgImagesCommand extends Command
 
         foreach ($urls as $url) {
             try {
-                OgImage::generateForUrl($url);
+                if (ServiceActive::active(ServiceType::BROWSERSHOT)) {
+                    OgImage::generateForUrl($url);
+                }
             } catch (Throwable $e) {
                 $failures++;
                 $this->newLine();

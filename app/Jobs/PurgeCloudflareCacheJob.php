@@ -2,12 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Enums\ServiceType;
 use Illuminate\Bus\Queueable;
+use App\Services\ServiceActive;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Http;
 
 class PurgeCloudflareCacheJob implements ShouldQueue
 {
@@ -15,6 +17,10 @@ class PurgeCloudflareCacheJob implements ShouldQueue
 
     public function handle(): void
     {
+        if (! ServiceActive::active(ServiceType::CLOUDFLARE)) {
+            return;
+        }
+
         $zoneId = config('services.cloudflare.zone_id');
         $apiToken = config('services.cloudflare.api_token');
 

@@ -1,6 +1,6 @@
 Hi there!
 
-Welcome to the {{ $editionNumber }} freek.dev newsletter!
+Welcome to the {{ $editionNumber }} {{ config('blog.newsletter.name_light') }}!
 
 Here are a couple of links I hope you'll enjoy as much as I did.
 
@@ -15,7 +15,7 @@ Here are a couple of links I hope you'll enjoy as much as I did.
 @if(count($communityLinks))
 # Community links
 
-In this section you'll find links submitted by others. [Let me know](https://freek.dev/community) if you wrote or stumbled across a blog post, tutorial or video that might be interesting to appear in this section.
+In this section you'll find links submitted by others. [Let me know]({{ route('community.index') }}) if you wrote or stumbled across a blog post, tutorial or video that might be interesting to appear in this section.
 
 @foreach($communityLinks as $link)
 [{!! html_entity_decode($link->title) !!}]({{ $link->url }}) (submitted by {{ $link->user->name }})
@@ -67,6 +67,6 @@ P.S. Know someone who'd enjoy this newsletter? [Send them here to subscribe]({{ 
 
 ---
 
-You are receiving this newsletter because you subscribed at [freek.dev](https://freek.dev)
+You are receiving this newsletter because you subscribed at [{{ config('blog.name_small') }}]({{ url('/') }})
 [Unsubscribe from this newsletter](::unsubscribeUrl::)
-This mail was sent using [Mailcoach](https://mailcoach.app)
+This mail was sent using [ZhylonMail](https://mail.zhylon.net)

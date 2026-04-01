@@ -4,23 +4,23 @@ namespace Database\Seeders;
 
 use App\Mail\WelcomeMail;
 use Illuminate\Database\Seeder;
+use Spatie\Mailcoach\Domain\Campaign\Models\Campaign;
+use Spatie\Mailcoach\Domain\Campaign\Models\Template;
 use Spatie\Mailcoach\Domain\Audience\Models\EmailList;
 use Spatie\Mailcoach\Domain\Audience\Models\Subscriber;
 use Spatie\Mailcoach\Domain\Campaign\Enums\CampaignStatus;
-use Spatie\Mailcoach\Domain\Campaign\Models\Campaign;
-use Spatie\Mailcoach\Domain\Campaign\Models\Template;
 
 class EmailListSeeder extends Seeder
 {
     public function run(): void
     {
         $emailList = EmailList::create([
-            'name' => 'freek.dev newsletter',
-            'requires_confirmation' => true,
-            'default_from_email' => 'freek@spatie.be',
-            'default_from_name' => 'Freek Van der Herten',
+            'name'                   => config('blog.newsletter.name_light'),
+            'requires_confirmation'  => true,
+            'default_from_email'     => config('blog.author_email'),
+            'default_from_name'      => config('blog.author'),
             'welcome_mailable_class' => WelcomeMail::class,
-            'send_welcome_mail' => true,
+            'send_welcome_mail'      => true,
         ]);
 
         foreach (range(1, 10) as $i) {
@@ -46,19 +46,19 @@ class EmailListSeeder extends Seeder
         ]);
 
         Campaign::create([
-            'name' => 'My campaign',
-            'subject' => 'subject',
-            'from_email' => 'freek@spatie.be',
-            'from_name' => 'Freek',
-            'html' => Template::first()->html,
-            'email_html' => Template::first()->html,
-            'track_opens' => true,
-            'track_clicks' => true,
-            'status' => CampaignStatus::SENT,
-            'uuid' => 'fake-uuid',
+            'name'             => 'My campaign',
+            'subject'          => 'subject',
+            'from_email'       => 'freek@spatie.be',
+            'from_name'        => 'Freek',
+            'html'             => Template::first()->html,
+            'email_html'       => Template::first()->html,
+            'track_opens'      => true,
+            'track_clicks'     => true,
+            'status'           => CampaignStatus::SENT,
+            'uuid'             => 'fake-uuid',
             'last_modified_at' => now(),
-            'sent_at' => now(),
-            'email_list_id' => $emailList->id,
+            'sent_at'          => now(),
+            'email_list_id'    => $emailList->id,
         ]);
 
         Template::create([
@@ -75,12 +75,12 @@ class EmailListSeeder extends Seeder
         ]);
 
         EmailList::create([
-            'name' => 'automation list',
-            'requires_confirmation' => false,
-            'default_from_email' => 'freek@spatie.be',
-            'default_from_name' => 'Freek Van der Herten',
+            'name'                   => 'automation list',
+            'requires_confirmation'  => false,
+            'default_from_email'     => 'freek@spatie.be',
+            'default_from_name'      => 'Freek Van der Herten',
             'welcome_mailable_class' => WelcomeMail::class,
-            'send_welcome_mail' => true,
+            'send_welcome_mail'      => true,
         ]);
     }
 }

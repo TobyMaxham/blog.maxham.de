@@ -3,6 +3,8 @@
 namespace App\Jobs;
 
 use App\Models\Post;
+use App\Enums\ServiceType;
+use App\Services\ServiceActive;
 use App\Services\Twitter\Twitter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -22,6 +24,10 @@ class TweetPostJob implements ShouldQueue
 
     public function handle(Twitter $twitter): void
     {
+        if (! ServiceActive::active(ServiceType::X)) {
+            return;
+        }
+
         if (! $this->post->send_automated_tweet) {
             return;
         }
@@ -42,7 +48,7 @@ class TweetPostJob implements ShouldQueue
             return;
         }
 
-        $tweetUrl = "https://twitter.com/freekmurze/status/{$tweetResponse['data']->id}";
+        $tweetUrl = "https://x.com/TobyMaxham/status/{$tweetResponse['data']->id}";
 
         $this->post->onAfterTweet($tweetUrl);
 

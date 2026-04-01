@@ -31,7 +31,7 @@ class PostController
                 ->first();
         }
 
-        $canonical = $post->id === 3006 ? route('uses') : null;
+        $canonical = config('blog.special_posts.uses_post') === $post->id ? route('uses') : null;
 
         return view('front.posts.show', compact('post', 'ad', 'previousPost', 'nextPost', 'canonical'));
     }

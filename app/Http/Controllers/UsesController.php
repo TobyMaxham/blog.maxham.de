@@ -10,7 +10,7 @@ class UsesController
 {
     public function __invoke(): View
     {
-        $post = Post::find(3006);
+        $post = Post::find(config('blog.special_posts.uses_post'));
 
         if (! $post) {
             return view('front.uses-not-found');
@@ -36,11 +36,11 @@ class UsesController
         }
 
         return view('front.posts.show', [
-            'post' => $post,
-            'ad' => $ad,
+            'post'         => $post,
+            'ad'           => $ad,
             'previousPost' => $previousPost,
-            'nextPost' => $nextPost,
-            'canonical' => route('uses'),
+            'nextPost'     => $nextPost,
+            'canonical'    => route('uses'),
         ]);
     }
 }

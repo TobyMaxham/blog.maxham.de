@@ -10,17 +10,17 @@ echo '<script type="application/ld+json">' . json_encode([
     'dateModified' => $post->updated_at->toIso8601String(),
     'author' => [
         '@type' => 'Person',
-        'name' => 'Freek Van der Herten',
-        'url' => 'https://freek.dev/about',
+        'name' => config('blog.author'),
+        'url' => route('about'),
         'sameAs' => [
-            'https://x.com/freekmurze',
-            'https://github.com/freekmurze',
+            config('blog.socials.x_link'),
+            config('blog.socials.github_url'),
         ],
     ],
     'publisher' => [
         '@type' => 'Organization',
-        'name' => 'freek.dev',
-        'url' => 'https://freek.dev',
+        'name' => config('blog.name_small'),
+        'url' => url('/'),
     ],
     'mainEntityOfPage' => [
         '@type' => 'WebPage',

@@ -3,6 +3,8 @@
 namespace App\Jobs;
 
 use App\Models\Post;
+use App\Enums\ServiceType;
+use App\Services\ServiceActive;
 use App\Services\EmbeddingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -20,6 +22,10 @@ class GeneratePostEmbeddingJob implements ShouldQueue
 
     public function handle(EmbeddingService $embeddingService): void
     {
+        if (! ServiceActive::active(ServiceType::OPENAI)) {
+            return;
+        }
+
         $embedding = $embeddingService->generateEmbedding($this->post);
 
         Post::withoutEvents(function () use ($embedding) {

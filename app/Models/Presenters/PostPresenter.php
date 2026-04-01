@@ -3,8 +3,8 @@
 namespace App\Models\Presenters;
 
 use App\Models\Post;
-use App\Services\CommonMark\CommonMark;
 use Illuminate\Support\Str;
+use App\Services\CommonMark\CommonMark;
 
 /** @mixin Post */
 trait PostPresenter
@@ -65,7 +65,7 @@ trait PostPresenter
         // replace multiple spaces
         $excerpt = preg_replace("/\s+/", ' ', $excerpt);
 
-        if (strlen($excerpt) == 0) {
+        if (0 == strlen($excerpt)) {
             return '';
         }
 
@@ -168,7 +168,7 @@ trait PostPresenter
 
     public function getIsOriginalAttribute(): bool
     {
-        return $this->type === Post::TYPE_ORIGINAL;
+        return Post::TYPE_ORIGINAL === $this->type;
     }
 
     public function getExternalUrlHostAttribute(): string

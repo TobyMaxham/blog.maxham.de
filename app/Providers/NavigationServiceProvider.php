@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Spatie\Menu\Laravel\Menu;
-use Spatie\Menu\Link;
 
 class NavigationServiceProvider extends ServiceProvider
 {
@@ -14,20 +13,20 @@ class NavigationServiceProvider extends ServiceProvider
             ->url('/', 'Home')
             ->url('originals', 'Originals')
             ->url('topics', 'Topics')
-            ->url('community', 'Community')
             ->url('archive', 'Archive')
-            ->add(Link::to(url('/newsletter'), 'Newsletter')->addParentClass('mt-4'))
-            ->add(Link::to(url('/speaking'), 'Speaking')->addParentClass('mt-4'))
-            ->url('music', 'Music')
-            ->url('uses', 'Uses')
+            ->url('newsletter', 'Newsletter')
+            // ->url('speaking', 'Speaking')
             ->url('about', 'About')
             ->setActiveFromRequest());
 
         Menu::macro('secondary', function () {
             return Menu::new()
-                ->addClass('space-y-2')
                 ->url('search', 'Search')
+                ->url('community', 'Community')
+                ->url('music', 'Music')
+                ->url('uses', 'Uses')
                 ->url('advertising', 'Advertising')
+                ->url('legal', 'Legal')
                 ->setActiveFromRequest();
         });
     }

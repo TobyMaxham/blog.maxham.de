@@ -9,7 +9,11 @@ return new class extends Migration
     public function up(): void
     {
         if (Schema::hasTable('site_search_configs')) {
-            return;
+            // This should be supposed to create/update columns based on the schema.
+            // since the table is submitted with the wrong fields, we need to
+            // rebuild the whole table
+            Schema::drop('site_search_configs');
+            // return;
         }
 
         Schema::create('site_search_configs', function (Blueprint $table) {

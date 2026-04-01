@@ -3,12 +3,14 @@
 namespace App\Jobs;
 
 use App\Models\Post;
+use App\Enums\ServiceType;
 use Illuminate\Bus\Queueable;
+use App\Services\ServiceActive;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\Attributes\WithoutRelations;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use Spatie\BlueskyNotificationChannel\BlueskyPost;
 use Spatie\BlueskyNotificationChannel\BlueskyService;
 use Spatie\BlueskyNotificationChannel\Embeds\External;
@@ -24,6 +26,10 @@ class PostOnBlueskyJob implements ShouldQueue
 
     public function handle(): void
     {
+        if (! ServiceActive::active(ServiceType::BLUESKY)) {
+            return;
+        }
+
         if (! $this->post->send_automated_tweet) {
             return;
         }

@@ -3,11 +3,11 @@
 namespace App\Services;
 
 use App\Models\Post;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Log;
-use Spatie\Analytics\Facades\Analytics;
 use Spatie\Analytics\Period;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
+use Spatie\Analytics\Facades\Analytics;
 
 class AnalyticsService
 {
@@ -27,26 +27,26 @@ class AnalyticsService
                 $dailyVisitors = $dailyData->pluck('activeUsers')->toArray();
 
                 return [
-                    'totalPageViews' => $totalPageViews,
-                    'totalVisitors' => $totalVisitors,
-                    'avgDailyViews' => $avgDailyViews,
+                    'totalPageViews'      => $totalPageViews,
+                    'totalVisitors'       => $totalVisitors,
+                    'avgDailyViews'       => $avgDailyViews,
                     'totalPostsPublished' => Post::query()
                         ->where('published', true)
                         ->where('publish_date', '>=', now()->subDays($days))
                         ->count(),
                     'dailyPageViews' => $dailyPageViews,
-                    'dailyVisitors' => $dailyVisitors,
+                    'dailyVisitors'  => $dailyVisitors,
                 ];
             } catch (\Throwable $e) {
                 Log::error('Failed to fetch analytics overview stats', ['error' => $e->getMessage()]);
 
                 return [
-                    'totalPageViews' => 0,
-                    'totalVisitors' => 0,
-                    'avgDailyViews' => 0,
+                    'totalPageViews'      => 0,
+                    'totalVisitors'       => 0,
+                    'avgDailyViews'       => 0,
                     'totalPostsPublished' => 0,
-                    'dailyPageViews' => [],
-                    'dailyVisitors' => [],
+                    'dailyPageViews'      => [],
+                    'dailyVisitors'       => [],
                 ];
             }
         });
@@ -86,13 +86,13 @@ class AnalyticsService
                     $post = $postId ? $posts->get($postId) : null;
 
                     return [
-                        'url' => $page['fullPageUrl'],
+                        'url'       => $page['fullPageUrl'],
                         'pageTitle' => $page['pageTitle'],
                         'pageViews' => $page['screenPageViews'],
-                        'postId' => $postId,
+                        'postId'    => $postId,
                         'postTitle' => $post?->title,
-                        'postUrl' => $post?->url,
-                        'postType' => $post?->getType(),
+                        'postUrl'   => $post?->url,
+                        'postType'  => $post?->getType(),
                     ];
                 });
             } catch (\Throwable $e) {

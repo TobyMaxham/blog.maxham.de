@@ -21,10 +21,10 @@ class TaggingService
         $input = $post->title."\n\n".strip_tags($post->text);
         $input = mb_substr($input, 0, 8000);
 
-        $response = (new PostTagger($existingTags))->prompt(
+        $response = new PostTagger($existingTags)->prompt(
             prompt: $input,
             provider: Lab::Anthropic,
-            model: 'claude-haiku-4-5-20251001',
+            model: config('blog.ai.anthropic.model'),
         );
 
         $tags = $response['tags'] ?? [];

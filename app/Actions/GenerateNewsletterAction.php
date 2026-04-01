@@ -2,10 +2,10 @@
 
 namespace App\Actions;
 
-use App\Services\NewsletterGenerator;
 use Exception;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
+use App\Services\NewsletterGenerator;
 use Spatie\MailcoachSdk\Facades\Mailcoach;
 use Spatie\MailcoachSdk\Resources\Campaign;
 
@@ -33,16 +33,16 @@ class GenerateNewsletterAction
         $title = "freek.dev newsletter #{$newEditionNumber}";
 
         $campaign = Mailcoach::createCampaign([
-            'name' => $title,
+            'name'   => $title,
             'fields' => [
-                'title' => $title,
+                'title'   => $title,
                 'content' => $markdown,
             ],
-            'from_email' => 'freek@spatie.be',
-            'from_name' => 'Freek Van der Herten',
-            'subject' => "freek.dev newsletter #{$newEditionNumber}",
+            'from_email'      => 'freek@spatie.be',
+            'from_name'       => 'Freek Van der Herten',
+            'subject'         => "freek.dev newsletter #{$newEditionNumber}",
             'email_list_uuid' => config('services.mailcoach.email_list_uuid'),
-            'template_uuid' => '86232043-4924-40a1-a0c6-6c9568c4e540',
+            'template_uuid'   => '86232043-4924-40a1-a0c6-6c9568c4e540',
         ]);
 
         return new GenerateNewsletterResult(

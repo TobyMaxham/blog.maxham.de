@@ -3,7 +3,9 @@
 namespace App\Jobs;
 
 use App\Models\Post;
+use App\Enums\ServiceType;
 use Illuminate\Bus\Queueable;
+use App\Services\ServiceActive;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\Attributes\WithoutRelations;
@@ -22,6 +24,10 @@ class TootPostJob implements ShouldQueue
 
     public function handle(): void
     {
+        if (! ServiceActive::active(ServiceType::MASTODON)) {
+            return;
+        }
+
         if (! $this->post->send_automated_tweet) {
             return;
         }

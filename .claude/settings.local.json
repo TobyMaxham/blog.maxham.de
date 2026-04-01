@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(/dev/null --include=\"*.php\" -l)",
+      "Bash(grep -l animate-ping /Users/tobias.maxham/Development/Projects/blogmaxhamde/public/build/assets/*.css)",
+      "Bash(grep \"animate-ping\\\\|@keyframes ping\" /Users/tobias.maxham/Development/Projects/blogmaxhamde/public/build/assets/app-*.css)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "laravel-boost"
+  ]
+}

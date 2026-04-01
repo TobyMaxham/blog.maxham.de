@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\NewsletterCampaign;
 use Illuminate\View\View;
+use App\Models\NewsletterCampaign;
 
 class NewsletterArchiveController
 {

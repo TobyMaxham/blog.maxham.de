@@ -33,11 +33,11 @@
     <span class="text-gray-200">|</span>
 
     <a
-        href="https://x.com/freekmurze"
+        href="{{ config('blog.socials.x_link') }}"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1 text-gray-400 hover:text-black transition-colors"
     >
-        <span>Follow @freekmurze</span>
+        <span>Follow {{ '@'.config('blog.socials.x_handle') }}</span>
     </a>
 </div>

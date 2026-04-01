@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Models\Post;
-use Laravel\Ai\Embeddings;
 use Laravel\Ai\Enums\Lab;
+use Laravel\Ai\Embeddings;
 
 class EmbeddingService
 {
@@ -35,7 +35,7 @@ class EmbeddingService
         $magnitudeA = sqrt($magnitudeA);
         $magnitudeB = sqrt($magnitudeB);
 
-        if ($magnitudeA == 0.0 || $magnitudeB == 0.0) {
+        if (0.0 == $magnitudeA || 0.0 == $magnitudeB) {
             return 0.0;
         }
 
@@ -56,7 +56,7 @@ class EmbeddingService
 
         return $posts
             ->map(fn (Post $other) => [
-                'id' => $other->id,
+                'id'         => $other->id,
                 'similarity' => self::cosineSimilarity($post->embedding, $other->embedding),
             ])
             ->sortByDesc('similarity')

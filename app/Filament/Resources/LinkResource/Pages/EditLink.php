@@ -19,7 +19,12 @@ class EditLink extends EditRecord
     {
         $actions = [Actions\DeleteAction::make()];
 
-        if ($this->record->status === LinkStatus::Submitted) {
+        $recordStatus = $this->record->status;
+        if (is_string($recordStatus)) {
+            $recordStatus = LinkStatus::tryFrom($recordStatus);
+        }
+
+        if ($recordStatus === LinkStatus::Submitted) {
             $actions = array_merge([
                 Actions\Action::make('Approve and create post')
                     ->color('primary')

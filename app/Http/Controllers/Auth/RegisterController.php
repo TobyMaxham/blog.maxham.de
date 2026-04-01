@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
-use Illuminate\Foundation\Auth\RegistersUsers;
-use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Spatie\MailcoachSdk\Facades\Mailcoach;
+use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 
 class RegisterController
 {
@@ -23,12 +23,12 @@ class RegisterController
         }
 
         return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => $passwordRules,
+            'name'           => ['required', 'string', 'max:255'],
+            'email'          => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password'       => $passwordRules,
             'twitter_handle' => ['nullable', 'max:15', 'regex:/^[A-Za-z0-9_]+$/'],
         ], [
-            'twitter_handle.max' => 'Your Twitter username may not be greater than 15 characters.',
+            'twitter_handle.max'   => 'Your Twitter username may not be greater than 15 characters.',
             'twitter_handle.regex' => 'Your Twitter username may only contain letters, numbers and underscores.',
         ]);
     }
@@ -36,9 +36,9 @@ class RegisterController
     protected function create(array $data)
     {
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+            'name'           => $data['name'],
+            'email'          => $data['email'],
+            'password'       => Hash::make($data['password']),
             'twitter_handle' => $data['twitter_handle'],
         ]);
 

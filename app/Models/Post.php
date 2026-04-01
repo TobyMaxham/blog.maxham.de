@@ -2,23 +2,23 @@
 
 namespace App\Models;
 
-use App\Actions\HandlePostSavedAction;
-use App\Models\Concerns\HasSlug;
-use App\Models\Concerns\Sluggable;
-use App\Models\Presenters\PostPresenter;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Attributes\Scope;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
+use Spatie\Tags\Tag;
+use Spatie\Tags\HasTags;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
-use Spatie\Tags\HasTags;
-use Spatie\Tags\Tag;
+use Illuminate\Support\Str;
+use App\Models\Concerns\HasSlug;
+use App\Models\Concerns\Sluggable;
+use Illuminate\Support\Collection;
+use App\Actions\HandlePostSavedAction;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Presenters\PostPresenter;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Post extends Model implements Feedable, Sluggable
 {
@@ -38,14 +38,14 @@ class Post extends Model implements Feedable, Sluggable
     protected function casts(): array
     {
         return [
-            'published' => 'boolean',
-            'original_content' => 'boolean',
+            'published'            => 'boolean',
+            'original_content'     => 'boolean',
             'send_automated_tweet' => 'boolean',
-            'toot_sent' => 'boolean',
-            'publish_date' => 'datetime',
-            'posted_on_bluesky' => 'boolean',
-            'embedding' => 'array',
-            'related_post_ids' => 'array',
+            'toot_sent'            => 'boolean',
+            'publish_date'         => 'datetime',
+            'posted_on_bluesky'    => 'boolean',
+            'embedding'            => 'array',
+            'related_post_ids'     => 'array',
         ];
     }
 
@@ -153,8 +153,8 @@ class Post extends Model implements Feedable, Sluggable
             ->summary($this->html_with_external_url)
             ->updated($this->publish_date)
             ->link($this->url)
-            ->authorName('Freek Van der Herten')
-            ->authorEmail('freek@spatie.be');
+            ->authorName(config('blog.author'))
+            ->authorEmail(config('blog.author_email'));
     }
 
     public function url(): Attribute
@@ -328,7 +328,7 @@ class Post extends Model implements Feedable, Sluggable
 
     public function shouldShow(): bool
     {
-        if (auth()->user()?->email === 'freek@spatie.be') {
+        if (auth()->user()?->email === config('blog.author_email')) {
             return true;
         }
 

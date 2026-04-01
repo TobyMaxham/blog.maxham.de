@@ -2,6 +2,8 @@
 
 namespace App\Services\Twitter;
 
+use App\Enums\ServiceType;
+use App\Services\ServiceActive;
 use Abraham\TwitterOAuth\TwitterOAuth;
 
 class Twitter
@@ -16,6 +18,10 @@ class Twitter
     public function tweet(string $text): ?array
     {
         if (! app()->environment('production')) {
+            return null;
+        }
+
+        if (! ServiceActive::active(ServiceType::X)) {
             return null;
         }
 

@@ -3,12 +3,14 @@
 namespace App\Jobs;
 
 use App\Models\Post;
-use App\Services\TaggingService;
+use App\Enums\ServiceType;
 use Illuminate\Bus\Queueable;
+use App\Services\ServiceActive;
+use App\Services\TaggingService;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 
 class GeneratePostTagsJob implements ShouldQueue
 {
@@ -20,6 +22,10 @@ class GeneratePostTagsJob implements ShouldQueue
 
     public function handle(TaggingService $taggingService): void
     {
+        if (! ServiceActive::active(ServiceType::ANTHROPIC)) {
+            return;
+        }
+
         if ($this->post->tags->isNotEmpty()) {
             return;
         }

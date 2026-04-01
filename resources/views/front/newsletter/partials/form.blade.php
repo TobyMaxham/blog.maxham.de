@@ -1,5 +1,9 @@
+{{--
+
+
 <form
     action="https://freek-dev.mailcoach.app/subscribe/590f564a-3f79-4981-8814-188fe39cc918"
+    action="NOTDONE"
     method="post"
     accept-charset="utf-8"
     class="flex flex-col {{ ($stacked ?? false) ? '' : 'md:flex-row' }} items-stretch {{ $class ?? '' }}"
@@ -12,3 +16,4 @@
 </form>
 
 <x-form-error name="email" />
+--}}

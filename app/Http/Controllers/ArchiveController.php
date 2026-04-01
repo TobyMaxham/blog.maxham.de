@@ -37,10 +37,10 @@ class ArchiveController
         $nextYear = $availableYears->first(fn (int $availableYear) => $availableYear > $year);
 
         return view('front.pages.archive', [
-            'postsByYear' => $postsByYear,
-            'year' => $year,
+            'postsByYear'  => $postsByYear,
+            'year'         => $year,
             'previousYear' => $previousYear,
-            'nextYear' => $nextYear,
+            'nextYear'     => $nextYear,
         ]);
     }
 }
