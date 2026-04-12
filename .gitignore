@@ -26,6 +26,7 @@ data.ms
 /storage/admin-uploads
 /storage/avatars
 /public/avatars
+/public/admin-uploads
 .phpunit.cache
 storage/app/analytics/
 .chief/
