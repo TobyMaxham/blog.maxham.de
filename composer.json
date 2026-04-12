@@ -21,6 +21,7 @@
         "ext-libxml": "*",
         "ext-openssl": "*",
         "ext-pcntl": "*",
+        "ext-pdo": "*",
         "ext-simplexml": "*",
         "abraham/twitteroauth": "^8.1",
         "carbonphp/carbon-doctrine-types": "^3.2",
