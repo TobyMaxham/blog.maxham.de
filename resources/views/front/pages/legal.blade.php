@@ -8,15 +8,20 @@
         <h1>Legal Notice</h1>
         <p>Information in accordance with § 5 TMG (German Telemedia Act):</p>
         <p>
-            Toby Maxham<br>
-            {{-- TODO: Add your full address here --}}
-            [Street and number]<br>
-            [Postal code, City]<br>
+            Tobias Maxham<br><br>
+            c/o IP-Management #10007<br>
+            Ludwig-Erhard-Straße 18<br>
+            20459 Hamburg<br>
             Germany
         </p>
         <p>
             <strong>Contact:</strong><br>
             Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a>
+            Phone: +49 15679 377374
+        </p>
+        <p>
+            <strong>Editorially responsible:</strong><br>
+            Tobias Maxham
         </p>
 
         {{-- ============================================================ --}}
