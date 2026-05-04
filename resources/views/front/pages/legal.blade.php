@@ -47,11 +47,11 @@
         <p>The responsible party for data processing on this website within the meaning of the General Data Protection
             Regulation (GDPR) is:</p>
         <p>
-            Toby Maxham<br>
-            {{-- TODO: Add your full address here --}}
-            [Street and number]<br>
-            [Postal code, City]<br>
-            Germany<br>
+            Tobias Maxham<br><br>
+            c/o IP-Management #10007<br>
+            Ludwig-Erhard-Straße 18<br>
+            20459 Hamburg<br>
+            Germany
             Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a>
         </p>
         <p>The responsible party decides alone or jointly with others on the purposes and means of processing personal
