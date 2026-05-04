@@ -16,7 +16,7 @@
         </p>
         <p>
             <strong>Contact:</strong><br>
-            Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a>
+            Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a><br>
             Phone: +49 15679 377374
         </p>
         <p>
@@ -52,7 +52,11 @@
             Ludwig-Erhard-Straße 18<br>
             20459 Hamburg<br>
             Germany
-            Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a>
+        </p>
+        <p>
+            <strong>Contact:</strong><br>
+            Email: <a href="mailto:blog@maxham.de">blog@maxham.de</a><br>
+            Phone: +49 15679 377374
         </p>
         <p>The responsible party decides alone or jointly with others on the purposes and means of processing personal
             data (e.g. names, email addresses, etc.).</p>
